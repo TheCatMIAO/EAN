@@ -1,0 +1,57 @@
+experiment_name: ean_muv_seed42
+output_dir: results/paper/muv
+seed: 42
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: muv
+    task_type: classification
+featurizer:
+  type: EvidenceFeatures
+  params:
+    evidence_dir: evidence/muv
+    experts:
+    - chemberta
+    - afp
+    - unimol
+    - pdv_rf
+    seed: 42
+    include_conflict: true
+    learnable_reliability: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: EvidenceArbitration
+  params:
+    num_experts: 4
+    n_tasks: 17
+    task_emb_dim: 8
+    hidden_dim: 64
+    dropout: 0.1
+    expert_dropout: 0.2
+    include_conflict: true
+    task_type: classification
+    n_datasets: 1
+    dataset_idx: 0
+    gate_activation: softmax
+    learnable_reliability: true
+    reliability_hidden_dim: 16
+    per_endpoint_alpha: true
+    endpoint_emb_dim: 8
+    alpha_temperature: 1.0
+    gate_input_mode: full
+    use_task_conditioning: true
+trainer:
+  type: MaskedMultiTaskMLPTrainer
+  device: cuda
+  params:
+    lr: 0.005
+    epochs: 150
+    batch_size: 64
+    early_stopping_patience: 15
+    seed: 42
+evaluators:
+- type: mol_standard
+  enabled: false

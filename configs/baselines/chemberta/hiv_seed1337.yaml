@@ -1,0 +1,47 @@
+experiment_name: moleculenet_hiv_chemberta_seed1337
+output_dir: results/benchmark_moleculenet/baselines/chemberta/hiv
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: hiv
+    task_type: classification
+featurizer:
+  type: ChemBERTaTokenizer
+  params:
+    auto_tokenizer: models/huggingface/seyonec/PubChem10M_SMILES_BPE_450k
+    max_smiles_len: 200
+    padding: max_length
+    truncation: true
+    local_files_only: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkTransformer
+  params:
+    auto_tokenizer: models/huggingface/seyonec/PubChem10M_SMILES_BPE_450k
+    freeze_core: false
+    local_files_only: true
+    use_safetensors: false
+trainer:
+  type: DLArrayTrainer
+  params:
+    batch_size: 32
+    epochs: 30
+    lr: 2.0e-05
+    early_stopping_patience: 5
+    seed: 1337
+    task_type: classification
+evaluators:
+- type: mol_standard
+  enabled: true
+  params:
+    metrics:
+    - pr_auc
+    - roc_auc
+    - accuracy
+    - mcc
+    subsets:
+    - test
+    - valid

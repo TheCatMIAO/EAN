@@ -1,0 +1,47 @@
+experiment_name: moleculenet_muv_pdv_rf_seed42
+output_dir: results/benchmark_moleculenet/baselines/pdv_rf/muv
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: muv
+    task_type: classification
+    target_cols:
+    - MUV-466
+    - MUV-548
+    - MUV-600
+    - MUV-644
+    - MUV-652
+    - MUV-689
+    - MUV-692
+    - MUV-712
+    - MUV-713
+    - MUV-733
+    - MUV-737
+    - MUV-810
+    - MUV-832
+    - MUV-846
+    - MUV-852
+    - MUV-858
+    - MUV-859
+featurizer:
+  type: PDV
+  params:
+    normalize: true
+    exclude_3d: true
+    auto_fit: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: RandomForestClassifier
+  params:
+    n_estimators: 500
+    max_depth: null
+    n_jobs: -1
+    random_state: 42
+trainer:
+  type: MaskedMultiTaskMLTrainer
+  params:
+    task_type: classification
+evaluators: []

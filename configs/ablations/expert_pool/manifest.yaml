@@ -1,0 +1,138 @@
+protocol: toxcast_expert_pool_adaptation
+claim_boundary: Tests expert-pool removal followed by router refitting; does not
+  test arbitrary zero-shot expert replacement.
+dataset: toxcast
+seeds:
+- 42
+- 1337
+- 2024
+expert_pool:
+- chemberta
+- afp
+- unimol
+- pdv_rf
+fusion_space: classification logits
+upstream_experts: frozen; existing split-compatible evidence reused
+selection: copy each seed’s released EAN config and remove exactly one expert
+device: cpu
+jobs:
+- id: without_chemberta_seed42
+  removed_expert: chemberta
+  retained_experts: &id001
+  - afp
+  - unimol
+  - pdv_rf
+  seed: 42
+  config: configs/ablations/expert_pool/without_chemberta/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/expert_pool/without_chemberta
+  experiment_name: ean_toxcast_without_chemberta_seed42
+  status: released_configuration
+- id: without_chemberta_seed1337
+  removed_expert: chemberta
+  retained_experts: *id001
+  seed: 1337
+  config: configs/ablations/expert_pool/without_chemberta/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/expert_pool/without_chemberta
+  experiment_name: ean_toxcast_without_chemberta_seed1337
+  status: released_configuration
+- id: without_chemberta_seed2024
+  removed_expert: chemberta
+  retained_experts: *id001
+  seed: 2024
+  config: configs/ablations/expert_pool/without_chemberta/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/expert_pool/without_chemberta
+  experiment_name: ean_toxcast_without_chemberta_seed2024
+  status: released_configuration
+- id: without_afp_seed42
+  removed_expert: afp
+  retained_experts: &id002
+  - chemberta
+  - unimol
+  - pdv_rf
+  seed: 42
+  config: configs/ablations/expert_pool/without_afp/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/expert_pool/without_afp
+  experiment_name: ean_toxcast_without_afp_seed42
+  status: released_configuration
+- id: without_afp_seed1337
+  removed_expert: afp
+  retained_experts: *id002
+  seed: 1337
+  config: configs/ablations/expert_pool/without_afp/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/expert_pool/without_afp
+  experiment_name: ean_toxcast_without_afp_seed1337
+  status: released_configuration
+- id: without_afp_seed2024
+  removed_expert: afp
+  retained_experts: *id002
+  seed: 2024
+  config: configs/ablations/expert_pool/without_afp/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/expert_pool/without_afp
+  experiment_name: ean_toxcast_without_afp_seed2024
+  status: released_configuration
+- id: without_unimol_seed42
+  removed_expert: unimol
+  retained_experts: &id003
+  - chemberta
+  - afp
+  - pdv_rf
+  seed: 42
+  config: configs/ablations/expert_pool/without_unimol/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/expert_pool/without_unimol
+  experiment_name: ean_toxcast_without_unimol_seed42
+  status: released_configuration
+- id: without_unimol_seed1337
+  removed_expert: unimol
+  retained_experts: *id003
+  seed: 1337
+  config: configs/ablations/expert_pool/without_unimol/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/expert_pool/without_unimol
+  experiment_name: ean_toxcast_without_unimol_seed1337
+  status: released_configuration
+- id: without_unimol_seed2024
+  removed_expert: unimol
+  retained_experts: *id003
+  seed: 2024
+  config: configs/ablations/expert_pool/without_unimol/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/expert_pool/without_unimol
+  experiment_name: ean_toxcast_without_unimol_seed2024
+  status: released_configuration
+- id: without_pdv_rf_seed42
+  removed_expert: pdv_rf
+  retained_experts: &id004
+  - chemberta
+  - afp
+  - unimol
+  seed: 42
+  config: configs/ablations/expert_pool/without_pdv_rf/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/expert_pool/without_pdv_rf
+  experiment_name: ean_toxcast_without_pdv_rf_seed42
+  status: released_configuration
+- id: without_pdv_rf_seed1337
+  removed_expert: pdv_rf
+  retained_experts: *id004
+  seed: 1337
+  config: configs/ablations/expert_pool/without_pdv_rf/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/expert_pool/without_pdv_rf
+  experiment_name: ean_toxcast_without_pdv_rf_seed1337
+  status: released_configuration
+- id: without_pdv_rf_seed2024
+  removed_expert: pdv_rf
+  retained_experts: *id004
+  seed: 2024
+  config: configs/ablations/expert_pool/without_pdv_rf/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/expert_pool/without_pdv_rf
+  experiment_name: ean_toxcast_without_pdv_rf_seed2024
+  status: released_configuration

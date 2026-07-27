@@ -1,0 +1,57 @@
+experiment_name: moleculenet_sider_pdv_rf_seed42
+output_dir: results/benchmark_moleculenet/baselines/pdv_rf/sider
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: sider
+    task_type: classification
+    target_cols:
+    - Hepatobiliary disorders
+    - Metabolism and nutrition disorders
+    - Product issues
+    - Eye disorders
+    - Investigations
+    - Musculoskeletal and connective tissue disorders
+    - Gastrointestinal disorders
+    - Social circumstances
+    - Immune system disorders
+    - Reproductive system and breast disorders
+    - Neoplasms benign, malignant and unspecified (incl cysts and polyps)
+    - General disorders and administration site conditions
+    - Endocrine disorders
+    - Surgical and medical procedures
+    - Vascular disorders
+    - Blood and lymphatic system disorders
+    - Skin and subcutaneous tissue disorders
+    - Congenital, familial and genetic disorders
+    - Infections and infestations
+    - Respiratory, thoracic and mediastinal disorders
+    - Psychiatric disorders
+    - Renal and urinary disorders
+    - Pregnancy, puerperium and perinatal conditions
+    - Ear and labyrinth disorders
+    - Cardiac disorders
+    - Nervous system disorders
+    - Injury, poisoning and procedural complications
+featurizer:
+  type: PDV
+  params:
+    normalize: true
+    exclude_3d: true
+    auto_fit: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: RandomForestClassifier
+  params:
+    n_estimators: 500
+    max_depth: null
+    n_jobs: -1
+    random_state: 42
+trainer:
+  type: MaskedMultiTaskMLTrainer
+  params:
+    task_type: classification
+evaluators: []

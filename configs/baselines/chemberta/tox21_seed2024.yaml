@@ -1,0 +1,50 @@
+experiment_name: moleculenet_tox21_chemberta_seed2024
+output_dir: results/benchmark_moleculenet/baselines/chemberta/tox21
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: tox21
+    task_type: classification
+    target_cols:
+    - NR-AR
+    - NR-AR-LBD
+    - NR-AhR
+    - NR-Aromatase
+    - NR-ER
+    - NR-ER-LBD
+    - NR-PPAR-gamma
+    - SR-ARE
+    - SR-ATAD5
+    - SR-HSE
+    - SR-MMP
+    - SR-p53
+featurizer:
+  type: ChemBERTaTokenizer
+  params:
+    auto_tokenizer: models/huggingface/seyonec/PubChem10M_SMILES_BPE_450k
+    max_smiles_len: 200
+    padding: max_length
+    truncation: true
+    local_files_only: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkTransformer
+  params:
+    auto_tokenizer: models/huggingface/seyonec/PubChem10M_SMILES_BPE_450k
+    freeze_core: false
+    local_files_only: true
+    use_safetensors: false
+    out_channels: 12
+trainer:
+  type: MaskedMultiTaskDLTrainer
+  params:
+    batch_size: 32
+    epochs: 30
+    lr: 2.0e-05
+    early_stopping_patience: 5
+    seed: 2024
+    task_type: classification
+evaluators: []

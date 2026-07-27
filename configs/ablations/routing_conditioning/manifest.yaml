@@ -1,0 +1,106 @@
+protocol: toxcast_routing_conditioning
+question: Does joint molecule-endpoint conditioning outperform simpler routing granularities?
+dataset: toxcast
+seeds:
+- 42
+- 1337
+- 2024
+experts:
+- chemberta
+- afp
+- unimol
+- pdv_rf
+joint_reference:
+  configuration: released_ean
+  reported_mean_roc_auc: 0.6874
+  reported_sample_sd: 0.002
+  source_configs:
+    '42': configs/paper/toxcast/seed42.yaml
+    '1337': configs/paper/toxcast/seed1337.yaml
+    '2024': configs/paper/toxcast/seed2024.yaml
+uniform_reference: equal weights in expert-logit space; no fitting
+selection: valid macro ROC-AUC only; test is never used for checkpoint or variant
+  selection
+bootstrap: paired seed and common test-scorable endpoint bootstrap, 2000 draws
+jobs:
+- id: toxcast_global_static_seed42
+  variant: global_static
+  seed: 42
+  definition: one learned expert-weight vector shared by every molecule and endpoint
+  config: configs/ablations/routing_conditioning/global_static/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/routing_conditioning/global_static
+  experiment_name: ean_toxcast_global_static_seed42
+  status: released_configuration
+- id: toxcast_endpoint_only_seed42
+  variant: endpoint_only
+  seed: 42
+  definition: one learned expert-weight vector per endpoint, shared by all molecules
+  config: configs/ablations/routing_conditioning/endpoint_only/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/routing_conditioning/endpoint_only
+  experiment_name: ean_toxcast_endpoint_only_seed42
+  status: released_configuration
+- id: toxcast_molecule_only_seed42
+  variant: molecule_only
+  seed: 42
+  definition: one molecule-conditioned expert-weight vector shared by all endpoints
+  config: configs/ablations/routing_conditioning/molecule_only/seed42.yaml
+  source_config: configs/paper/toxcast/seed42.yaml
+  result_root: results/ablations/routing_conditioning/molecule_only
+  experiment_name: ean_toxcast_molecule_only_seed42
+  status: released_configuration
+- id: toxcast_global_static_seed1337
+  variant: global_static
+  seed: 1337
+  definition: one learned expert-weight vector shared by every molecule and endpoint
+  config: configs/ablations/routing_conditioning/global_static/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/routing_conditioning/global_static
+  experiment_name: ean_toxcast_global_static_seed1337
+  status: released_configuration
+- id: toxcast_endpoint_only_seed1337
+  variant: endpoint_only
+  seed: 1337
+  definition: one learned expert-weight vector per endpoint, shared by all molecules
+  config: configs/ablations/routing_conditioning/endpoint_only/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/routing_conditioning/endpoint_only
+  experiment_name: ean_toxcast_endpoint_only_seed1337
+  status: released_configuration
+- id: toxcast_molecule_only_seed1337
+  variant: molecule_only
+  seed: 1337
+  definition: one molecule-conditioned expert-weight vector shared by all endpoints
+  config: configs/ablations/routing_conditioning/molecule_only/seed1337.yaml
+  source_config: configs/paper/toxcast/seed1337.yaml
+  result_root: results/ablations/routing_conditioning/molecule_only
+  experiment_name: ean_toxcast_molecule_only_seed1337
+  status: released_configuration
+- id: toxcast_global_static_seed2024
+  variant: global_static
+  seed: 2024
+  definition: one learned expert-weight vector shared by every molecule and endpoint
+  config: configs/ablations/routing_conditioning/global_static/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/routing_conditioning/global_static
+  experiment_name: ean_toxcast_global_static_seed2024
+  status: released_configuration
+- id: toxcast_endpoint_only_seed2024
+  variant: endpoint_only
+  seed: 2024
+  definition: one learned expert-weight vector per endpoint, shared by all molecules
+  config: configs/ablations/routing_conditioning/endpoint_only/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/routing_conditioning/endpoint_only
+  experiment_name: ean_toxcast_endpoint_only_seed2024
+  status: released_configuration
+- id: toxcast_molecule_only_seed2024
+  variant: molecule_only
+  seed: 2024
+  definition: one molecule-conditioned expert-weight vector shared by all endpoints
+  config: configs/ablations/routing_conditioning/molecule_only/seed2024.yaml
+  source_config: configs/paper/toxcast/seed2024.yaml
+  result_root: results/ablations/routing_conditioning/molecule_only
+  experiment_name: ean_toxcast_molecule_only_seed2024
+  status: released_configuration

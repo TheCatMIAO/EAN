@@ -1,0 +1,42 @@
+experiment_name: moleculenet_lipo_unimol_seed2024
+output_dir: results/benchmark_moleculenet/baselines/unimol/lipo
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: lipophilicity
+    task_type: regression
+featurizer:
+  type: Identity
+  params: {}
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: UniMolWrapper
+  params:
+    model_size: 84m
+    epochs: 40
+    lr: 0.0001
+    batch_size: 16
+    early_stopping: 5
+    remove_hs: false
+    seed: 2024
+    task_type: regression
+trainer:
+  type: MLTrainer
+  params:
+    task_type: regression
+    save_train_predictions: false
+evaluators:
+- type: mol_standard
+  enabled: true
+  params:
+    metrics:
+    - rmse
+    - mae
+    - r2
+    - pearson
+    subsets:
+    - test
+    - valid

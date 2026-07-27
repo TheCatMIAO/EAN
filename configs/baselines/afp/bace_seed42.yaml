@@ -1,0 +1,45 @@
+experiment_name: moleculenet_bace_afp_seed42
+output_dir: results/benchmark_moleculenet/baselines/afp/bace
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: bace
+    task_type: classification
+featurizer:
+  type: MolGraph
+  params:
+    use_edges: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkAFP
+  params:
+    in_channels: 36
+    edge_dim: 6
+    hidden_channels: 128
+    num_layers: 4
+    num_timesteps: 3
+    dropout: 0.2
+trainer:
+  type: DLTrainer
+  params:
+    batch_size: 64
+    epochs: 100
+    lr: 0.0005
+    early_stopping_patience: 30
+    seed: 42
+    task_type: classification
+evaluators:
+- type: mol_standard
+  enabled: true
+  params:
+    metrics:
+    - roc_auc
+    - pr_auc
+    - accuracy
+    - mcc
+    subsets:
+    - test
+    - valid

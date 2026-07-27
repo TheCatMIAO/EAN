@@ -1,0 +1,40 @@
+experiment_name: moleculenet_bbbp_pdv_rf_seed1337
+output_dir: results/benchmark_moleculenet/baselines/pdv_rf/bbbp
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: bbbp
+    task_type: classification
+featurizer:
+  type: PDV
+  params:
+    normalize: true
+    exclude_3d: true
+    auto_fit: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: RandomForestClassifier
+  params:
+    n_estimators: 500
+    max_depth: null
+    n_jobs: -1
+    random_state: 1337
+trainer:
+  type: MLTrainer
+  params:
+    task_type: classification
+evaluators:
+- type: mol_standard
+  enabled: true
+  params:
+    metrics:
+    - roc_auc
+    - pr_auc
+    - accuracy
+    - mcc
+    subsets:
+    - test
+    - valid

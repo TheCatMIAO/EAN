@@ -1,0 +1,31 @@
+experiment_name: moleculenet_toxcast_unimol_seed42
+output_dir: results/benchmark_moleculenet/baselines/unimol/toxcast
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: toxcast
+    task_type: classification
+featurizer:
+  type: Identity
+  params: {}
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: UniMolWrapper
+  params:
+    model_size: 84m
+    epochs: 40
+    lr: 0.0001
+    batch_size: 16
+    early_stopping: 5
+    remove_hs: false
+    seed: 42
+    task_type: classification
+trainer:
+  type: NativeMultiTaskMLTrainer
+  params:
+    task_type: classification
+    save_train_predictions: false
+evaluators: []

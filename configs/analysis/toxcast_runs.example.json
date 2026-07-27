@@ -1,0 +1,12 @@
+{
+  "ean": {
+    "name": "ean_toxcast",
+    "selection": "released paper configuration",
+    "std_ddof": 1,
+    "run_dirs": {
+      "42": "results/paper/toxcast/<timestamp>_ean_toxcast_seed42",
+      "1337": "results/paper/toxcast/<timestamp>_ean_toxcast_seed1337",
+      "2024": "results/paper/toxcast/<timestamp>_ean_toxcast_seed2024"
+    }
+  }
+}

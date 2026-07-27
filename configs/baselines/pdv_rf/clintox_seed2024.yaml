@@ -1,0 +1,32 @@
+experiment_name: moleculenet_clintox_pdv_rf_seed2024
+output_dir: results/benchmark_moleculenet/baselines/pdv_rf/clintox
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: clintox
+    task_type: classification
+    target_cols:
+    - FDA_APPROVED
+    - CT_TOX
+featurizer:
+  type: PDV
+  params:
+    normalize: true
+    exclude_3d: true
+    auto_fit: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: RandomForestClassifier
+  params:
+    n_estimators: 500
+    max_depth: null
+    n_jobs: -1
+    random_state: 2024
+trainer:
+  type: MaskedMultiTaskMLTrainer
+  params:
+    task_type: classification
+evaluators: []

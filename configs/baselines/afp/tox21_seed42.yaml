@@ -1,0 +1,48 @@
+experiment_name: moleculenet_tox21_afp_seed42
+output_dir: results/benchmark_moleculenet/baselines/afp/tox21
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: tox21
+    task_type: classification
+    target_cols:
+    - NR-AR
+    - NR-AR-LBD
+    - NR-AhR
+    - NR-Aromatase
+    - NR-ER
+    - NR-ER-LBD
+    - NR-PPAR-gamma
+    - SR-ARE
+    - SR-ATAD5
+    - SR-HSE
+    - SR-MMP
+    - SR-p53
+featurizer:
+  type: MolGraph
+  params:
+    use_edges: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkAFP
+  params:
+    in_channels: 36
+    edge_dim: 6
+    hidden_channels: 128
+    num_layers: 4
+    num_timesteps: 3
+    dropout: 0.2
+    out_channels: 12
+trainer:
+  type: MaskedMultiTaskDLTrainer
+  params:
+    batch_size: 64
+    epochs: 100
+    lr: 0.0005
+    early_stopping_patience: 30
+    seed: 42
+    task_type: classification
+evaluators: []

@@ -1,0 +1,49 @@
+experiment_name: moleculenet_muv_unimol_seed1337
+output_dir: results/benchmark_moleculenet/baselines/unimol/muv
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: muv
+    task_type: classification
+    target_cols:
+    - MUV-466
+    - MUV-548
+    - MUV-600
+    - MUV-644
+    - MUV-652
+    - MUV-689
+    - MUV-692
+    - MUV-712
+    - MUV-713
+    - MUV-733
+    - MUV-737
+    - MUV-810
+    - MUV-832
+    - MUV-846
+    - MUV-852
+    - MUV-858
+    - MUV-859
+featurizer:
+  type: Identity
+  params: {}
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: UniMolWrapper
+  params:
+    model_size: 84m
+    epochs: 40
+    lr: 0.0001
+    batch_size: 16
+    early_stopping: 5
+    remove_hs: false
+    seed: 1337
+    task_type: classification
+trainer:
+  type: NativeMultiTaskMLTrainer
+  params:
+    task_type: classification
+    save_train_predictions: false
+evaluators: []

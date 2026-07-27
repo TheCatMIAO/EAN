@@ -1,0 +1,72 @@
+experiment_name: ean_hiv_seed2024
+output_dir: results/paper/hiv
+seed: 2024
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: hiv
+    task_type: classification
+featurizer:
+  type: EvidenceFeatures
+  params:
+    evidence_dir: evidence/hiv
+    experts:
+    - chemberta
+    - afp
+    - unimol
+    - pdv_rf
+    seed: 2024
+    include_conflict: false
+    learnable_reliability: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: EvidenceArbitration
+  params:
+    num_experts: 4
+    n_tasks: 1
+    task_emb_dim: 8
+    hidden_dim: 64
+    dropout: 0.0
+    expert_dropout: 0.0
+    include_conflict: false
+    task_type: classification
+    n_datasets: 1
+    dataset_idx: 0
+    gate_activation: softmax
+    learnable_reliability: true
+    reliability_hidden_dim: 16
+    alpha_temperature: 1.0
+    gate_init: uniform
+    per_endpoint_alpha: false
+trainer:
+  type: MLPTrainer
+  device: cuda
+  params:
+    lr: 0.005
+    epochs: 300
+    batch_size: 128
+    seed: 2024
+    early_stopping_patience: 30
+    task_type: classification
+    optimizer: AdamW
+    weight_decay: 0.01
+    lr_scheduler: cosine
+    pos_weight: 1.0
+    label_smoothing: 0.0
+    early_stopping_metric: roc_auc
+evaluators:
+- type: mol_standard
+  enabled: true
+  params:
+    metrics:
+    - accuracy
+    - roc_auc
+    - f1
+    - mcc
+    - balanced_accuracy
+    subsets:
+    - valid
+    - test

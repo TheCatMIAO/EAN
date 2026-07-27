@@ -1,0 +1,44 @@
+experiment_name: moleculenet_tox21_unimol_seed1337
+output_dir: results/benchmark_moleculenet/baselines/unimol/tox21
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: tox21
+    task_type: classification
+    target_cols:
+    - NR-AR
+    - NR-AR-LBD
+    - NR-AhR
+    - NR-Aromatase
+    - NR-ER
+    - NR-ER-LBD
+    - NR-PPAR-gamma
+    - SR-ARE
+    - SR-ATAD5
+    - SR-HSE
+    - SR-MMP
+    - SR-p53
+featurizer:
+  type: Identity
+  params: {}
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: UniMolWrapper
+  params:
+    model_size: 84m
+    epochs: 40
+    lr: 0.0001
+    batch_size: 16
+    early_stopping: 5
+    remove_hs: false
+    seed: 1337
+    task_type: classification
+trainer:
+  type: NativeMultiTaskMLTrainer
+  params:
+    task_type: classification
+    save_train_predictions: false
+evaluators: []

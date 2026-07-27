@@ -1,0 +1,55 @@
+experiment_name: moleculenet_muv_chemberta_seed42
+output_dir: results/benchmark_moleculenet/baselines/chemberta/muv
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: muv
+    task_type: classification
+    target_cols:
+    - MUV-466
+    - MUV-548
+    - MUV-600
+    - MUV-644
+    - MUV-652
+    - MUV-689
+    - MUV-692
+    - MUV-712
+    - MUV-713
+    - MUV-733
+    - MUV-737
+    - MUV-810
+    - MUV-832
+    - MUV-846
+    - MUV-852
+    - MUV-858
+    - MUV-859
+featurizer:
+  type: ChemBERTaTokenizer
+  params:
+    auto_tokenizer: models/huggingface/seyonec/PubChem10M_SMILES_BPE_450k
+    max_smiles_len: 200
+    padding: max_length
+    truncation: true
+    local_files_only: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkTransformer
+  params:
+    auto_tokenizer: models/huggingface/seyonec/PubChem10M_SMILES_BPE_450k
+    freeze_core: false
+    local_files_only: true
+    use_safetensors: false
+    out_channels: 17
+trainer:
+  type: MaskedMultiTaskDLTrainer
+  params:
+    batch_size: 32
+    epochs: 30
+    lr: 2.0e-05
+    early_stopping_patience: 5
+    seed: 42
+    task_type: classification
+evaluators: []

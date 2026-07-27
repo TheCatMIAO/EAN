@@ -1,0 +1,64 @@
+experiment_name: ean_lipo_no_disagreement_seed42
+output_dir: results/ablations/components/lipo/no_disagreement
+seed: 42
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: lipo
+    task_type: regression
+featurizer:
+  type: EvidenceFeatures
+  params:
+    evidence_dir: evidence/lipophilicity
+    experts:
+    - chemberta
+    - afp
+    - unimol
+    - pdv_rf
+    seed: 42
+    include_conflict: false
+    learnable_reliability: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: EvidenceArbitration
+  params:
+    num_experts: 4
+    n_tasks: 1
+    task_emb_dim: 8
+    hidden_dim: 64
+    dropout: 0.1
+    expert_dropout: 0.3
+    include_conflict: false
+    task_type: regression
+    n_datasets: 1
+    dataset_idx: 0
+    gate_activation: softmax
+    learnable_reliability: true
+    reliability_hidden_dim: 16
+    alpha_temperature: 1.0
+    gate_init: uniform
+    per_endpoint_alpha: false
+trainer:
+  type: MLPTrainer
+  device: cuda
+  params:
+    lr: 0.002
+    epochs: 300
+    batch_size: 64
+    seed: 42
+    task_type: regression
+evaluators:
+- type: mol_standard
+  enabled: true
+  params:
+    metrics:
+    - rmse
+    - mae
+    - r2
+    - pearson
+    subsets:
+    - valid
+    - test

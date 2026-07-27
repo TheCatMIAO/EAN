@@ -1,0 +1,58 @@
+experiment_name: ean_toxcast_endpoint_only_seed1337
+output_dir: results/ablations/routing_conditioning/endpoint_only
+seed: 1337
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: toxcast
+    task_type: classification
+featurizer:
+  type: EvidenceFeatures
+  params:
+    evidence_dir: evidence/toxcast
+    experts:
+    - chemberta
+    - afp
+    - unimol
+    - pdv_rf
+    seed: 1337
+    include_conflict: true
+    learnable_reliability: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: EvidenceArbitration
+  params:
+    num_experts: 4
+    n_tasks: 617
+    task_emb_dim: 8
+    hidden_dim: 64
+    dropout: 0.1
+    expert_dropout: 0.1
+    include_conflict: true
+    task_type: classification
+    n_datasets: 1
+    dataset_idx: 0
+    gate_activation: softmax
+    learnable_reliability: true
+    reliability_hidden_dim: 16
+    alpha_temperature: 1.0
+    gate_init: uniform
+    per_endpoint_alpha: true
+    endpoint_emb_dim: 8
+    gate_input_mode: static
+    use_task_conditioning: true
+trainer:
+  type: MaskedMultiTaskMLPTrainer
+  device: cuda
+  params:
+    lr: 0.005
+    epochs: 150
+    batch_size: 64
+    seed: 1337
+    early_stopping_patience: 15
+evaluators:
+- type: mol_standard
+  enabled: false

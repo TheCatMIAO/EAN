@@ -1,0 +1,38 @@
+experiment_name: moleculenet_clintox_afp_seed42
+output_dir: results/benchmark_moleculenet/baselines/afp/clintox
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: clintox
+    task_type: classification
+    target_cols:
+    - FDA_APPROVED
+    - CT_TOX
+featurizer:
+  type: MolGraph
+  params:
+    use_edges: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkAFP
+  params:
+    in_channels: 36
+    edge_dim: 6
+    hidden_channels: 128
+    num_layers: 4
+    num_timesteps: 3
+    dropout: 0.2
+    out_channels: 2
+trainer:
+  type: MaskedMultiTaskDLTrainer
+  params:
+    batch_size: 64
+    epochs: 100
+    lr: 0.0005
+    early_stopping_patience: 30
+    seed: 42
+    task_type: classification
+evaluators: []

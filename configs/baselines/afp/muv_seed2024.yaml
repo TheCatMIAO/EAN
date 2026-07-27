@@ -1,0 +1,53 @@
+experiment_name: moleculenet_muv_afp_seed2024
+output_dir: results/benchmark_moleculenet/baselines/afp/muv
+dataset:
+  type: OGBMolBenchmark
+  params:
+    name: muv
+    task_type: classification
+    target_cols:
+    - MUV-466
+    - MUV-548
+    - MUV-600
+    - MUV-644
+    - MUV-652
+    - MUV-689
+    - MUV-692
+    - MUV-712
+    - MUV-713
+    - MUV-733
+    - MUV-737
+    - MUV-810
+    - MUV-832
+    - MUV-846
+    - MUV-852
+    - MUV-858
+    - MUV-859
+featurizer:
+  type: MolGraph
+  params:
+    use_edges: true
+splitter:
+  type: PredefinedSplitter
+  params:
+    split_column: split_tag
+model:
+  type: BenchmarkAFP
+  params:
+    in_channels: 36
+    edge_dim: 6
+    hidden_channels: 128
+    num_layers: 4
+    num_timesteps: 3
+    dropout: 0.2
+    out_channels: 17
+trainer:
+  type: MaskedMultiTaskDLTrainer
+  params:
+    batch_size: 64
+    epochs: 100
+    lr: 0.0005
+    early_stopping_patience: 30
+    seed: 2024
+    task_type: classification
+evaluators: []
